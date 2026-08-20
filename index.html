@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Lorem Studio · Collapsible Nav</title>
+  <!-- Tailwind + plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* base fonts */
+    body { font-family: 'Inter', sans-serif; }
+    .font-serif-italic { font-family: 'Playfair Display', serif; }
+    .img-premium {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .img-premium:hover {
+      transform: scale(1.01);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.2);
+    }
+    .text-balance { text-wrap: balance; }
+
+    /* ===== EXACT COLLAPSIBLE NAV (from your file) ===== */
+    .nav-container {
+      transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-items-container {
+      transition: all 500ms ease-in-out;
+    }
+    .nav-items-container.expanded {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .nav-items-container.collapsed {
+      opacity: 0;
+      transform: translateX(2.5rem);
+      pointer-events: none;
+    }
+    .nav-link {
+      transition: colors 300ms;
+    }
+    .active-dot {
+      transition: all 300ms;
+    }
+    .active-dot.active {
+      opacity: 1;
+      transform: scale(1) translateX(-50%);
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
+    }
+    .active-dot.inactive {
+      opacity: 0;
+      transform: scale(0) translateX(-50%);
+    }
+    .divider {
+      transition: all 500ms;
+    }
+    .divider.expanded {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    .divider.collapsed {
+      opacity: 0;
+      transform: scaleY(0);
+      width: 0;
+      margin-right: 0;
+    }
+    .icon-container span {
+      transition: all 300ms;
+    }
+    #menu-icon-wrapper.expanded {
+      transform: rotate(90deg) scale(0);
+      opacity: 0;
+    }
+    #menu-icon-wrapper.collapsed {
+      transform: rotate(0) scale(1);
+      opacity: 1;
+    }
+    #close-icon-wrapper.expanded {
+      transform: rotate(0) scale(1);
+      opacity: 1;
+    }
+    #close-icon-wrapper.collapsed {
+      transform: rotate(-90deg) scale(0);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="bg-white text-black antialiased relative">
+
+  <!-- ============================================================ -->
+  <!-- EXACT NAVIGATION (from your file) – positioned top-left      -->
+  <!-- ============================================================ -->
+  <div class="absolute top-6 left-6 z-50" id="nav-wrapper">
+    <!-- Main Navigation Container -->
+    <div id="nav-container" class="nav-container relative flex items-center justify-between bg-[#121212]/80 backdrop-blur-md border border-white/5 shadow-2xl rounded-[40px] px-6 py-4 w-[360px]">
+      
+      <!-- Logo -->
+      <div class="z-10 shrink-0">
+        <div class="flex items-center cursor-pointer group">
+          <img 
+            src="https://i.postimg.cc/d1jFxs76/sds-white-logo-02.png" 
+            alt="SDS Logo" 
+            class="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+      </div>
+
+      <!-- Navigation Items -->
+      <div id="nav-items-container" class="nav-items-container collapsed flex items-center overflow-hidden absolute left-[180px] right-24">
+        <nav class="flex items-center w-full justify-between gap-6 px-4" id="nav-links-wrapper">
+          <!-- Links injected by JS -->
+        </nav>
+      </div>
+
+      <!-- Right side actions -->
+      <div class="z-10 flex items-center shrink-0">
+        <!-- Divider line -->
+        <div id="divider" class="divider collapsed h-6 w-px bg-white/10 mr-6"></div>
+        
+        <!-- Toggle Button -->
+        <button
+          id="toggle-btn"
+          class="text-white hover:text-zinc-300 transition-colors focus:outline-none p-1 rounded-full hover:bg-white/5 active:scale-95 duration-200"
+          aria-label="Open menu"
+        >
+          <div class="relative w-6 h-6 flex items-center justify-center icon-container">
+            <span id="menu-icon-wrapper" class="absolute collapsed">
+              <i data-lucide="menu" class="w-6 h-6 stroke-[1.5]"></i>
+            </span>
+            <span id="close-icon-wrapper" class="absolute collapsed">
+              <i data-lucide="x" class="w-6 h-6 stroke-[1.5]"></i>
+            </span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Click outside overlay -->
+  <div id="overlay" class="fixed inset-0 z-40 hidden"></div>
+
+  <!-- ============================================================ -->
+  <!-- REST OF LOREM STUDIO PAGE (unchanged)                        -->
+  <!-- ============================================================ -->
+
+  <!-- HERO -->
+  <header class="px-12 pt-24 pb-8">
+    <div class="relative w-full h-[60vh] rounded-3xl overflow-hidden bg-gray-100 shadow-2xl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThhwqicOLr6-LE4DgWbmOISy344nyl7LHEjxBFy8_VJUUCQWX8NhnSkgm3&s=10" 
+           alt="hero" class="w-full h-full object-cover img-premium" />
+    </div>
+  </header>
+
+  <!-- Project Description -->
+  <section class="px-12 py-16 flex justify-between items-start max-w-7xl mx-auto">
+    <div class="max-w-2xl">
+      <div class="flex items-center space-x-3 mb-4">
+        <span class="font-bold text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600">Lorem Studio</span>
+        <span class="w-8 h-px bg-gray-300"></span>
+      </div>
+      <p class="text-gray-600 text-lg leading-relaxed font-light">
+        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.
+      </p>
+      <div class="flex space-x-4 mt-8">
+        <span class="px-5 py-2.5 border border-gray-200 rounded-full text-xs font-medium text-gray-600 bg-gray-50/50 hover:bg-gray-100 transition-colors">Branding</span>
+        <span class="px-5 py-2.5 border border-gray-200 rounded-full text-xs font-medium text-gray-600 bg-gray-50/50 hover:bg-gray-100 transition-colors">Website Design</span>
+      </div>
+    </div>
+    <div class="text-sm font-medium text-gray-400 tracking-wider"></div>
+  </section>
+
+  <!-- Floor Plan -->
+  <section class="px-12 py-8 max-w-7xl mx-auto">
+    <div class="relative w-full rounded-3xl overflow-hidden bg-gray-50/80 flex items-center justify-center py-24 shadow-inner">
+      <div class="w-3/4 max-w-4xl bg-white/90 backdrop-blur-sm shadow-2xl rounded-2xl p-6 relative border border-white/50">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThhwqicOLr6-LE4DgWbmOISy344nyl7LHEjxBFy8_VJUUCQWX8NhnSkgm3&s=10" 
+             alt="floor plan" class="w-full h-72 object-cover rounded-xl img-premium shadow-lg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section class="px-12 py-28 max-w-6xl mx-auto text-center">
+    <div class="relative">
+      <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-1 bg-gradient-to-r from-gray-300 to-gray-500 rounded-full"></div>
+      <h2 class="text-4xl md:text-5xl font-light tracking-tight leading-[1.2] text-balance text-gray-800">
+        Where does it come from?<br/>
+        <span class="font-medium text-gray-900">Contrary to popular belief, Lorem Ipsum is not simply random text.</span> It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+      </h2>
+    </div>
+  </section>
+
+  <!-- Portfolio Grid -->
+  <section class="px-12 pb-28 max-w-7xl mx-auto">
+    <div class="w-full aspect-video bg-black/5 rounded-3xl mb-10 flex items-center justify-center relative overflow-hidden shadow-2xl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThhwqicOLr6-LE4DgWbmOISy344nyl7LHEjxBFy8_VJUUCQWX8NhnSkgm3&s=10" 
+           alt="full width" class="w-full h-full object-cover img-premium" />
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+      <div class="aspect-[4/3] bg-gray-100 rounded-3xl overflow-hidden relative shadow-xl">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThhwqicOLr6-LE4DgWbmOISy344nyl7LHEjxBFy8_VJUUCQWX8NhnSkgm3&s=10" 
+             alt="mockup 1" class="w-full h-full object-cover img-premium" />
+      </div>
+      <div class="aspect-[4/3] bg-neutral-900 rounded-3xl overflow-hidden relative shadow-xl">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThhwqicOLr6-LE4DgWbmOISy344nyl7LHEjxBFy8_VJUUCQWX8NhnSkgm3&s=10" 
+             alt="mockup 2" class="w-full h-full object-cover img-premium" />
+      </div>
+    </div>
+    <div class="w-full h-80 rounded-3xl mb-14 overflow-hidden shadow-2xl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThhwqicOLr6-LE4DgWbmOISy344nyl7LHEjxBFy8_VJUUCQWX8NhnSkgm3&s=10" 
+           alt="accent block" class="w-full h-full object-cover img-premium" />
+    </div>
+    <div class="max-w-5xl mx-auto text-center relative pt-14">
+      <h2 class="text-3xl md:text-4xl font-light tracking-tight leading-[1.3] text-balance text-gray-700">
+        <span class="font-medium text-gray-900">The standard chunk of Lorem Ipsum</span> used since 1966 is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.
+      </h2>
+    </div>
+  </section>
+
+  <!-- "The thinking continues" section -->
+  <main class="max-w-[1600px] mx-auto px-8 md:px-12 py-16 md:py-24 border-t border-gray-100/50">
+    <header class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+      <div class="max-w-2xl">
+        <p class="text-sm font-medium mb-4 text-gray-400">Explore</p>
+        <h1 class="text-6xl md:text-8xl tracking-tight leading-[0.9]">
+          <span class="text-gray-400 block mb-2 font-light">The thinking</span>
+          <span class="font-serif-italic">continues</span>
+        </h1>
+      </div>
+      <div class="max-w-md text-gray-600 text-lg leading-relaxed pb-4">
+        <p>Different industries. Different challenges. The same commitment to creating thoughtful, impactful experiences.</p>
+      </div>
+    </header>
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <a class="group relative block aspect-[4/5] rounded-[2rem] overflow-hidden bg-[#2a2420]" href="#">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://img.magnific.com/free-photo/image-icon-front-side_187299-39480.jpg?semt=ais_test_b&w=740&q=80'); background-position: center; background-size: cover; filter: brightness(0.9);"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30"></div>
+        <div class="absolute inset-0 p-8 flex flex-col justify-between z-10">
+          <div class="flex justify-between items-start">
+            <svg class="w-6 h-6 text-white opacity-80 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <div class="flex justify-end items-end h-full w-full">
+            <h3 class="text-white text-4xl font-serif-italic pr-4 pb-4"><br/><span class="text-sm font-sans-headline opacity-80 uppercase tracking-widest not-italic"></span></h3>
+          </div>
+        </div>
+      </a>
+      <!-- Card 2 -->
+      <a class="group relative block aspect-[4/5] rounded-[2rem] overflow-hidden bg-[#2a2420]" href="#">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://img.magnific.com/free-photo/image-icon-front-side_187299-39480.jpg?semt=ais_test_b&w=740&q=80'); background-position: center; background-size: cover; filter: brightness(0.9);"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30"></div>
+        <div class="absolute inset-0 p-8 flex flex-col justify-between z-10">
+          <div class="flex justify-between items-start">
+            <svg class="w-6 h-6 text-white opacity-80 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <div class="flex justify-end items-end h-full w-full">
+            <h3 class="text-white text-4xl font-serif-italic pr-4 pb-4"><br/><span class="text-sm font-sans-headline opacity-80 uppercase tracking-widest not-italic"></span></h3>
+          </div>
+        </div>
+      </a>
+      <!-- Card 3 -->
+      <a class="group relative block aspect-[4/5] rounded-[2rem] overflow-hidden bg-[#2a2420]" href="#">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://img.magnific.com/free-photo/image-icon-front-side_187299-39480.jpg?semt=ais_test_b&w=740&q=80'); background-position: center; background-size: cover; filter: brightness(0.9);"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30"></div>
+        <div class="absolute inset-0 p-8 flex flex-col justify-between z-10">
+          <div class="flex justify-between items-start">
+            <svg class="w-6 h-6 text-white opacity-80 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <div class="flex justify-end items-end h-full w-full">
+            <h3 class="text-white text-4xl font-serif-italic pr-4 pb-4"><br/><span class="text-sm font-sans-headline opacity-80 uppercase tracking-widest not-italic"></span></h3>
+          </div>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- SCRIPT: exact nav logic (from your file, functional)         -->
+  <!-- ============================================================ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Lucide icons
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      // State variables
+      let isExpanded = false;
+      let activeItem = 'Projects';
+      const navItems = ['Projects', 'Services', 'About', 'Blog', 'Contact'];
+
+      // DOM Elements
+      const navContainer = document.getElementById('nav-container');
+      const navItemsContainer = document.getElementById('nav-items-container');
+      const navLinksWrapper = document.getElementById('nav-links-wrapper');
+      const divider = document.getElementById('divider');
+      const toggleBtn = document.getElementById('toggle-btn');
+      const menuIconWrapper = document.getElementById('menu-icon-wrapper');
+      const closeIconWrapper = document.getElementById('close-icon-wrapper');
+      const overlay = document.getElementById('overlay');
+
+      // Function to render navigation links
+      function renderNavLinks() {
+        navLinksWrapper.innerHTML = '';
+        navItems.forEach(item => {
+          const isActive = activeItem === item;
+          const textColorClass = isActive ? 'text-white' : 'text-zinc-400 group-hover:text-zinc-200';
+          const dotStateClass = isActive ? 'active' : 'inactive';
+
+          const buttonHTML = `
+            <button
+              onclick="setActiveItem('${item}')"
+              class="relative group text-sm font-medium transition-colors duration-300 focus:outline-none"
+            >
+              <span class="transition-colors duration-300 ${textColorClass}">
+                ${item}
+              </span>
+              <span class="active-dot ${dotStateClass} absolute -bottom-4 left-1/2 w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+            </button>
+          `;
+          navLinksWrapper.insertAdjacentHTML('beforeend', buttonHTML);
+        });
+      }
+
+      // Function to handle link clicks
+      window.setActiveItem = function(item) {
+        activeItem = item;
+        renderNavLinks();
+      };
+
+      // Function to toggle navigation state
+      function toggleNav() {
+        isExpanded = !isExpanded;
+        
+        // Update Container Width
+        if (isExpanded) {
+          navContainer.classList.remove('w-[360px]');
+          navContainer.classList.add('w-[750px]', 'max-w-full');
+        } else {
+          navContainer.classList.remove('w-[750px]', 'max-w-full');
+          navContainer.classList.add('w-[360px]');
+        }
+
+        // Update Items Container
+        if (isExpanded) {
+          navItemsContainer.classList.remove('collapsed');
+          navItemsContainer.classList.add('expanded');
+        } else {
+          navItemsContainer.classList.remove('expanded');
+          navItemsContainer.classList.add('collapsed');
+        }
+
+        // Update Divider
+        if (isExpanded) {
+          divider.classList.remove('collapsed');
+          divider.classList.add('expanded');
+        } else {
+          divider.classList.remove('expanded');
+          divider.classList.add('collapsed');
+        }
+
+        // Update Icons
+        if (isExpanded) {
+          menuIconWrapper.classList.remove('collapsed');
+          menuIconWrapper.classList.add('expanded');
+          closeIconWrapper.classList.remove('collapsed');
+          closeIconWrapper.classList.add('expanded');
+          toggleBtn.setAttribute('aria-label', 'Close menu');
+        } else {
+          menuIconWrapper.classList.remove('expanded');
+          menuIconWrapper.classList.add('collapsed');
+          closeIconWrapper.classList.remove('expanded');
+          closeIconWrapper.classList.add('collapsed');
+          toggleBtn.setAttribute('aria-label', 'Open menu');
+        }
+
+        // Update Overlay
+        if (isExpanded) {
+          overlay.classList.remove('hidden');
+        } else {
+          overlay.classList.add('hidden');
+        }
+      }
+
+      // Event Listeners
+      toggleBtn.addEventListener('click', toggleNav);
+      overlay.addEventListener('click', () => {
+        if (isExpanded) toggleNav();
+      });
+
+      // Initial Render
+      renderNavLinks();
+    });
+  </script>
+</body>
+</html>
